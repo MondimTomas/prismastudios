@@ -2,13 +2,13 @@ import { NavLink } from "react-router-dom";
 
 export default function BusinessLineTabs({ line, activeSection = "overview" }) {
   return (
-    <div className="overflow-x-auto scrollbar-hide -mx-1 mb-8">
-      <div className="flex min-w-max gap-1 px-1">
+    <div className="workspace-line-tabs overflow-x-auto scrollbar-hide -mx-1 mb-8">
+      <div className="workspace-line-tabs-list flex min-w-max gap-1 px-1">
         {line.sections.map((section) => {
           const to =
             section.id === "overview"
-              ? `/tomasmondim/ramo/${line.id}`
-              : `/tomasmondim/ramo/${line.id}/${section.id}`;
+              ? `/tomasmondim/admin/ramo/${line.id}`
+              : `/tomasmondim/admin/ramo/${line.id}/${section.id}`;
 
           const active = activeSection === section.id;
 
@@ -16,6 +16,7 @@ export default function BusinessLineTabs({ line, activeSection = "overview" }) {
             <NavLink
               key={section.id}
               to={to}
+              end={section.id === "overview"}
               className={[
                 "rounded-xl px-4 py-2 text-sm border transition",
                 active

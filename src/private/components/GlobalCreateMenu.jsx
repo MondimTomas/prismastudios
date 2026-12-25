@@ -16,8 +16,15 @@ export default function GlobalCreateMenu() {
       }
     }
 
+    function handleEscape(event) {
+      if (event.key === "Escape") setOpen(false);
+    }
     document.addEventListener("mousedown", handleOutside);
-    return () => document.removeEventListener("mousedown", handleOutside);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      document.removeEventListener("keydown", handleEscape);
+    };
   }, []);
 
   const items = [
@@ -46,13 +53,14 @@ export default function GlobalCreateMenu() {
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
+        aria-expanded={open}
         className="rounded-xl bg-[#B89A84] px-4 py-2 text-sm font-semibold text-[#151515] hover:brightness-110 transition"
       >
         + Novo
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-2 w-72 rounded-2xl border border-white/10 bg-[#1B1B1B] p-2 shadow-2xl z-50">
+        <div className="absolute right-0 mt-2 w-72 max-w-[calc(100vw_-_32px)] rounded-2xl border border-white/10 bg-[#1B1B1B] p-2 shadow-2xl z-50">
           {line && (
             <div className="px-3 py-2 mb-1 text-[10px] uppercase tracking-[0.18em] text-white/30">
               Contexto: {line.icon} {line.name}
@@ -67,7 +75,7 @@ export default function GlobalCreateMenu() {
                 setOpen(false);
                 item.action?.();
               }}
-              className="w-full rounded-xl px-3 py-3 text-left hover:bg-white/[0.05] transition"
+              className={`w-full rounded-xl px-3 py-3 text-left hover:bg-white/[0.05] transition ${item.action ? "" : "workspace-create-unavailable"}`}
               title="A criação real fica ativa quando ligarmos estas entidades ao Supabase"
             >
               <div className="flex items-center justify-between gap-4">
@@ -77,7 +85,7 @@ export default function GlobalCreateMenu() {
             </button>
           ))}
 
-          <div className="mx-3 mt-2 border-t border-white/[0.06] pt-3 pb-2 text-[11px] leading-relaxed text-white/25">
+          <div className="workspace-create-note mx-3 mt-2 border-t border-white/[0.06] pt-3 pb-2 text-[11px] leading-relaxed text-white/25">
             Leads e trabalhos já ficam gravados no workspace. Os restantes atalhos serão ativados à medida que os módulos forem ligados.
           </div>
         </div>

@@ -157,7 +157,7 @@ export default function Dashboard() {
           </div>
         )}
 
-        <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <div className="workspace-dashboard-summary grid sm:grid-cols-2 xl:grid-cols-4 gap-4">
           {summaryCards.map((card) => (
             <div
               key={card.label}
