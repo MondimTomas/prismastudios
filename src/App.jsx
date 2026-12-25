@@ -39,6 +39,7 @@ import TasksPage from "./private/pages/TasksPage";
 import FinancePage from "./private/pages/FinancePage";
 import PerformancePage from "./private/pages/PerformancePage";
 import PlaybookPage from "./private/pages/PlaybookPage";
+import KnowledgePage from "./private/pages/KnowledgePage";
 import CalendarPage from "./private/pages/CalendarPage";
 import JobsPage from "./private/pages/JobsPage";
 import FootballTeamPage from "./private/pages/FootballTeamPage";
@@ -167,6 +168,10 @@ export default function App() {
         element={<PrivatePage><PerformancePage /></PrivatePage>}
       />
       <Route
+        path="/tomasmondim/admin/conhecimento"
+        element={<PrivatePage><KnowledgePage /></PrivatePage>}
+      />
+      <Route
         path="/tomasmondim/admin/playbook"
         element={<PrivatePage><PlaybookPage /></PrivatePage>}
       />
@@ -194,6 +199,7 @@ export default function App() {
       <Route path="/tomasmondim/calendario" element={<Navigate to="/tomasmondim/admin/calendario" replace />} />
       <Route path="/tomasmondim/financeiro" element={<Navigate to="/tomasmondim/admin/financeiro" replace />} />
       <Route path="/tomasmondim/performance" element={<Navigate to="/tomasmondim/admin/performance" replace />} />
+      <Route path="/tomasmondim/conhecimento" element={<Navigate to="/tomasmondim/admin/conhecimento" replace />} />
       <Route path="/tomasmondim/playbook" element={<Navigate to="/tomasmondim/admin/playbook" replace />} />
       <Route path="/tomasmondim/equipa" element={<Navigate to="/tomasmondim/admin/equipa" replace />} />
 

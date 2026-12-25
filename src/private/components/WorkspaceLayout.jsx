@@ -32,7 +32,7 @@ export default function WorkspaceLayout({ children, title, eyebrow, actions }) {
           <p className="font-semibold mt-2">Admin Workspace</p>
         </div>
 
-        <nav className="space-y-1">
+        <nav className="space-y-1 min-h-0 flex-1 overflow-y-auto">
           <NavLink to={base} end className={navClass}>
             <span>◫</span>
             <span>Visão Geral</span>
@@ -78,12 +78,15 @@ export default function WorkspaceLayout({ children, title, eyebrow, actions }) {
           <NavLink to={base + "/performance"} className={navClass}>
             <span>↗</span><span>Performance</span>
           </NavLink>
+          <NavLink to={base + "/conhecimento"} className={navClass}>
+            <span>▥</span><span>Conhecimento</span>
+          </NavLink>
           <NavLink to={base + "/playbook"} className={navClass}>
             <span>▤</span><span>Playbook</span>
           </NavLink>
         </nav>
 
-        <div className="mt-auto">
+        <div className="mt-auto shrink-0 pt-3">
           <button
             onClick={handleLogout}
             className="w-full text-left px-3 py-2.5 rounded-xl text-sm text-white/40 hover:text-white hover:bg-white/[0.04] transition"
@@ -130,6 +133,7 @@ export default function WorkspaceLayout({ children, title, eyebrow, actions }) {
               <NavLink to={base + "/calendario"} className={navClass}>Calendário</NavLink>
               <NavLink to={base + "/financeiro"} className={navClass}>Financeiro</NavLink>
               <NavLink to={base + "/performance"} className={navClass}>Performance</NavLink>
+              <NavLink to={base + "/conhecimento"} className={navClass}>Conhecimento</NavLink>
               <NavLink to={base + "/playbook"} className={navClass}>Playbook</NavLink>
             </div>
           </div>
